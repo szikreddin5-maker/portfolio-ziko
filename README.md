@@ -1,10 +1,13 @@
-# Zikreddin Şık · Yazılım Portfolyosu
+# portfolio-ziko
 
-Unity ile oyun, Android için mobil uygulama geliştiriyorum. Karabük Üniversitesi Yapay Zeka Kulübü’ne başkanlık ediyorum.
+Next.js (App Router), Tailwind CSS ve Motion.
 
-[Canlı portfolyoyu aç](https://portfolio-ziko-00.vercel.app/)
+```bash
+npm install
+npm run dev
+```
 
-- **TROMPET** — Unity ile geliştirilen dört oyunculu strateji kart oyunu.
-- **DİSİPLİN** — Odaklanma ve alışkanlık takibi üzerine bir Android uygulaması.
-
-Portfolyo Next.js, React ve styled-components ile geliştirildi.
+- Sitede görünen bütün metinler `src/content/site.ts` içindedir. Onaylanmamış alanlar `[ONAYLI METİN BEKLENİYOR]` olarak durur.
+- Renk, yazı tipi ve doku değerleri `src/app/globals.css` içindedir.
+- `/trompet` sayfasındaki kartlar oyunun kendi kartlarıdır.
+- Paket yöneticisi yalnızca npm'dir. `node_modules` depoya eklenmez.
