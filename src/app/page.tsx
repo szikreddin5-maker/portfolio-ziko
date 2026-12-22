@@ -7,6 +7,7 @@ import { Kitap } from "@/components/Kitap";
 import { Reveal } from "@/components/Reveal";
 import { ScrollProgress } from "@/components/ScrollProgress";
 import { Section } from "@/components/Section";
+import { Soz } from "@/components/Soz";
 import { TrompetKapisi } from "@/components/TrompetKapisi";
 import { site } from "@/content/site";
 
@@ -28,7 +29,8 @@ export default function Home() {
         <Section id="arsiv" no="03" baslik={site.arsiv.baslik}>
           <Kayitlar kayitlar={site.arsiv.kayitlar} />
         </Section>
-        <Section id="ilgiler" no="04" baslik={site.ilgiler.baslik}>
+        <Soz />
+        <Section id="ilgiler" no="05" baslik={site.ilgiler.baslik}>
           <Ilgiler />
         </Section>
         <TrompetKapisi />

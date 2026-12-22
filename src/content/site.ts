@@ -12,6 +12,10 @@ export type Kayit = {
   baglanti?: { ad: string; href: string };
 };
 
+export type Gorsel = { src: string; alt: string; width: number; height: number };
+
+export type Ilgi = { ad: string; not: string; gorsel?: Gorsel; bosAlan?: string };
+
 const bosKayit: Kayit = {
   baslik: ONAY_BEKLIYOR,
   etiket: ONAY_BEKLIYOR,
@@ -30,10 +34,10 @@ export const site = {
     satirlar: ["[ONAYLI", "METİN", "BEKLENİYOR]"],
     metin: ONAY_BEKLIYOR,
     fotograf: {
-      src: "/images/kapak.webp",
-      alt: "Mikrofonla konuşan, siyah boğazlı kazaklı bir kişi",
+      src: "/images/kapak-golde.webp",
+      alt: "Göl kıyısında, kahverengi paltolu ve gözlüklü bir kişi yana bakıyor",
       width: 852,
-      height: 972,
+      height: 1156,
     },
   },
 
@@ -48,10 +52,38 @@ export const site = {
     arkaKapak: ONAY_BEKLIYOR,
   },
 
-  /** Kalabalık bir liste değil; az sayıda, büyük yazılmış ilgi alanı. */
+  soz: {
+    metin: "Herkesin aynı rüyayı görme olasılığının olasılığı; yaşanıyor.",
+    imza: "Zikreddin Şık",
+  },
+
+  /** Fotoğrafı olmayan ilgi alanında çerçeve boş durur. */
   ilgiler: {
     baslik: "Hobilerim",
-    ogeler: ["Keman", "Satranç", "Şiir", "Motosiklet"].map((ad) => ({ ad, not: ONAY_BEKLIYOR })),
+    ogeler: [
+      {
+        ad: "Münazara",
+        not: ONAY_BEKLIYOR,
+        gorsel: {
+          src: "/images/munazara.webp",
+          alt: "Mikrofonla konuşan, siyah boğazlı kazaklı bir kişi",
+          width: 852,
+          height: 972,
+        },
+      },
+      {
+        ad: "Keman",
+        not: ONAY_BEKLIYOR,
+        gorsel: { src: "/images/keman.webp", alt: "Keman", width: 900, height: 1125 },
+      },
+      {
+        ad: "Satranç",
+        not: ONAY_BEKLIYOR,
+        gorsel: { src: "/images/satranc.webp", alt: "Siyah satranç şahı", width: 720, height: 720 },
+      },
+      { ad: "Motosiklet", not: ONAY_BEKLIYOR, bosAlan: "[FOTOĞRAF BEKLENİYOR]" },
+      { ad: "Şiir", not: ONAY_BEKLIYOR, bosAlan: ONAY_BEKLIYOR },
+    ] satisfies Ilgi[] as Ilgi[],
   },
 
   arsiv: {
@@ -61,10 +93,34 @@ export const site = {
 
   trompet: {
     ad: "TROMPET",
-    cizim: { src: "/images/trompet-oyun.webp", width: 1400, height: 1400 },
     portal: ONAY_BEKLIYOR,
     giris: ONAY_BEKLIYOR,
-    bolumler: [ONAY_BEKLIYOR, ONAY_BEKLIYOR, ONAY_BEKLIYOR],
+    sahne: {
+      src: "/images/trompet-masa.webp",
+      alt: "Ahşap bir evde yuvarlak masada kart oynayan üç tavşan",
+      width: 2400,
+      height: 1440,
+    },
+    kartlar: [
+      { src: "/images/kart-joker-siyah.webp", alt: "Siyah Joker kartı", width: 512, height: 768 },
+      { src: "/images/kart-trompet.webp", alt: "Trompet kartı", width: 512, height: 768 },
+      { src: "/images/kart-joker-kirmizi.webp", alt: "Kırmızı Joker kartı", width: 512, height: 768 },
+    ],
+    bolumler: [
+      {
+        metin: ONAY_BEKLIYOR,
+        gorsel: { src: "/images/trompet-kartlar.webp", alt: "Oyun masası ve açık kartlar", width: 2000, height: 1500 },
+      },
+      {
+        metin: ONAY_BEKLIYOR,
+        gorsel: { src: "/images/trompet-somine.webp", alt: "Tavşan evinin şöminesi", width: 1600, height: 2000 },
+      },
+      {
+        metin: ONAY_BEKLIYOR,
+        gorsel: { src: "/images/trompet-kitaplik.webp", alt: "Tavşan evinin kitaplığı ve yuvarlak penceresi", width: 2000, height: 1500 },
+      },
+    ],
+    cizim: { src: "/images/trompet-oyun.webp", alt: "Altın trompete uzanan eller", width: 1400, height: 1400 },
   },
 
   /** Adres verilene kadar tıklanamaz görünür. */

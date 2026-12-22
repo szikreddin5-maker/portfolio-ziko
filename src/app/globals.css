@@ -12,24 +12,16 @@
   --font-serif: var(--font-cormorant), Georgia, serif;
   --font-sans: var(--font-inter), system-ui, sans-serif;
   --font-mono: var(--font-plex), ui-monospace, monospace;
-  --font-oyun: var(--font-baloo), system-ui, sans-serif;
 
   --ease-editoryal: cubic-bezier(0.22, 1, 0.36, 1);
 
-  /* TROMPET evreni */
-  --color-gece: #12141a;
+  /* TROMPET evreni: oyunun pirinç rengi */
   --color-pirinc: #e3aa52;
-  --color-krem: #f6e7ca;
-  --color-ahsap: #4b2d1c;
 }
 
 html {
   background: var(--color-zemin);
   color-scheme: dark;
-}
-
-html:has(.trompet) {
-  background: var(--color-gece);
 }
 
 body {
@@ -91,12 +83,11 @@ body {
 
 /* TROMPET çizimi: kenarları zemine karışır */
 .oyun-cizim {
-  mask-image: radial-gradient(closest-side, #000 80%, transparent 100%);
+  mask-image: radial-gradient(closest-side, #000 75%, transparent 100%);
 }
 
 /* TROMPET kapısı: durağanken renksiz, üzerine gelince oyunun kendi rengi açılır */
 .kapi-cizim {
-  mask-image: linear-gradient(to right, transparent, #000 45%);
   transition:
     filter 0.9s var(--ease-editoryal),
     scale 1.4s var(--ease-editoryal);
@@ -106,7 +97,7 @@ body {
 }
 @media (hover: hover) {
   .kapi:not(:hover, :focus-visible) .kapi-cizim {
-    filter: grayscale(100%) brightness(0.7);
+    filter: grayscale(100%) brightness(0.75);
   }
   .kapi:not(:hover, :focus-visible) .kapi-ad {
     color: var(--color-kemik);

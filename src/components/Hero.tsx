@@ -24,17 +24,17 @@ export function Hero() {
 
       <div className="grid grid-cols-12 pb-20 pt-6 md:pb-28 md:pt-10">
         <motion.div
-          className="col-span-12 row-start-1 overflow-hidden md:col-span-7 md:col-start-6 lg:col-span-6 lg:col-start-7"
+          className="col-span-12 row-start-1 overflow-hidden md:col-span-6 md:col-start-7 lg:col-span-5 lg:col-start-8"
           initial={{ clipPath: "inset(100% 0% 0% 0%)" }}
           animate={{ clipPath: "inset(0% 0% 0% 0%)" }}
           transition={{ duration: 1.4, ease }}
         >
-          <motion.div style={{ scale: yakinlasma }} className="origin-[60%_35%]">
+          <motion.div style={{ scale: yakinlasma }} className="origin-[55%_25%]">
             <motion.div
               initial={{ scale: 1.18 }}
               animate={{ scale: 1.03 }}
               transition={{ duration: 2.4, ease }}
-              className="origin-[60%_35%]"
+              className="origin-[55%_25%]"
             >
               <Image
                 src={fotograf.src}
@@ -42,7 +42,7 @@ export function Hero() {
                 width={fotograf.width}
                 height={fotograf.height}
                 preload
-                sizes="(max-width: 768px) 100vw, 50vw"
+                sizes="(max-width: 768px) 100vw, 40vw"
                 className="h-auto w-full"
               />
             </motion.div>

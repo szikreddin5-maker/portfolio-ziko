@@ -9,5 +9,5 @@ npm run dev
 
 - Sitede görünen bütün metinler `src/content/site.ts` içindedir. Onaylanmamış alanlar `[ONAYLI METİN BEKLENİYOR]` olarak durur.
 - Renk, yazı tipi ve doku değerleri `src/app/globals.css` içindedir.
-- `/trompet` kendi renk paletini kullanır (`.trompet`).
+- `/trompet` görselleri oyunun kendi sahnesinden alınmıştır.
 - Paket yöneticisi yalnızca npm'dir. `node_modules` depoya eklenmez.
