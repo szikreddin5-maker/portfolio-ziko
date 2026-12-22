@@ -33,7 +33,7 @@ export function Header() {
           className="etiket group relative p-3 text-kemik!"
         >
           06
-          <span className="absolute inset-x-3 bottom-2 h-px origin-left scale-x-0 bg-pirinc transition-transform duration-500 ease-editoryal group-hover:scale-x-100" />
+          <span className="absolute inset-x-3 bottom-2 h-px origin-left scale-x-0 bg-mor transition-transform duration-500 ease-editoryal group-hover:scale-x-100" />
         </EvrenLink>
       </nav>
     </header>

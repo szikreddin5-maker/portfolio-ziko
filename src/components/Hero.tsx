@@ -11,7 +11,7 @@ const ease = [0.22, 1, 0.36, 1] as const;
 export function Hero() {
   const ref = useRef<HTMLElement>(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
-  const yakinlasma = useTransform(scrollYProgress, [0, 1], [1, 1.16]);
+  const yakinlasma = useTransform(scrollYProgress, [0, 1], [1, 1.06]);
   const kayma = useTransform(scrollYProgress, [0, 1], [0, -60]);
   const { fotograf, satirlar, metin } = site.kapak;
 
@@ -24,15 +24,15 @@ export function Hero() {
 
       <div className="grid grid-cols-12 pb-20 pt-6 md:pb-28 md:pt-10">
         <motion.div
-          className="col-span-12 row-start-1 overflow-hidden md:col-span-6 md:col-start-7 lg:col-span-5 lg:col-start-8"
+          className="col-span-12 row-start-1 w-full max-w-[426px] justify-self-end overflow-hidden md:col-span-6 md:col-start-7 lg:col-span-5 lg:col-start-8"
           initial={{ clipPath: "inset(100% 0% 0% 0%)" }}
           animate={{ clipPath: "inset(0% 0% 0% 0%)" }}
           transition={{ duration: 1.4, ease }}
         >
           <motion.div style={{ scale: yakinlasma }} className="origin-[55%_25%]">
             <motion.div
-              initial={{ scale: 1.18 }}
-              animate={{ scale: 1.03 }}
+              initial={{ scale: 1.12 }}
+              animate={{ scale: 1 }}
               transition={{ duration: 2.4, ease }}
               className="origin-[55%_25%]"
             >
@@ -42,8 +42,8 @@ export function Hero() {
                 width={fotograf.width}
                 height={fotograf.height}
                 preload
-                sizes="(max-width: 768px) 100vw, 40vw"
-                className="h-auto w-full"
+                unoptimized
+                className="fotograf aspect-[426/578] w-full object-cover object-top"
               />
             </motion.div>
           </motion.div>

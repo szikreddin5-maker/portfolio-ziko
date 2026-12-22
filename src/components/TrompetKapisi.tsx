@@ -1,11 +1,10 @@
-import Image from "next/image";
 import { site } from "@/content/site";
 import { EvrenLink } from "./EvrenGecisi";
+import { Kartlar } from "./Kartlar";
 import { Reveal } from "./Reveal";
 
-/** Ana sayfadaki tek sıcak nokta: oyunun kendi çizimi. */
 export function TrompetKapisi() {
-  const { ad, portal, sahne } = site.trompet;
+  const { ad, portal } = site.trompet;
 
   return (
     <section className="mx-auto max-w-[1320px] px-5 py-20 md:px-8 md:py-32">
@@ -13,27 +12,20 @@ export function TrompetKapisi() {
         <EvrenLink
           href="/trompet"
           evren="trompet"
-          className="kapi relative block h-96 overflow-hidden border border-cizgi md:h-[38rem]"
+          className="kapi grid items-center gap-14 overflow-hidden border-y border-cizgi py-16 md:grid-cols-2 md:py-24"
         >
-          <span className="kapi-cizim absolute inset-0 block">
-            <Image
-              src={sahne.src}
-              alt=""
-              fill
-              sizes="(max-width: 768px) 180vw, 1320px"
-              className="object-cover object-[50%_40%]"
-            />
-          </span>
-          <span className="absolute inset-0 bg-linear-to-t from-zemin via-zemin/35 to-transparent" />
-          <span className="relative flex h-full items-end justify-between gap-6 p-6 md:p-10">
-            <span>
-              <span className="kapi-ad block font-serif text-[clamp(2.75rem,9vw,8rem)] font-medium leading-none tracking-[-0.03em] text-pirinc">
-                {ad}
-              </span>
-              <span className="mt-4 block text-sm">{portal}</span>
+          <span className="order-last md:order-first">
+            <span className="block font-serif text-[clamp(3.25rem,8vw,7.5rem)] font-medium leading-none tracking-[-0.03em]">
+              {ad}
             </span>
-            <span className="text-4xl md:text-6xl">→</span>
+            <span className="mt-5 flex items-baseline gap-4 text-sm text-kul">
+              {portal}
+              <span aria-hidden className="kapi-ok text-xl text-kemik">
+                →
+              </span>
+            </span>
           </span>
+          <Kartlar className="[--kart:min(27vw,190px)]" />
         </EvrenLink>
       </Reveal>
     </section>

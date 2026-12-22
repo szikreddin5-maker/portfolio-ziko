@@ -8,7 +8,7 @@ import { createContext, useCallback, useContext, useEffect, useState } from "rea
 type Evren = "ana" | "trompet";
 type Perde = { renk: string; x: number; y: number; hedef: string };
 
-const RENK: Record<Evren, string> = { ana: "#0f0f0f", trompet: "#2a1a10" };
+const RENK: Record<Evren, string> = { ana: "#0f0f0f", trompet: "#161616" };
 const ease = [0.22, 1, 0.36, 1] as const;
 
 const GecisContext = createContext<(perde: Perde) => void>(() => {});

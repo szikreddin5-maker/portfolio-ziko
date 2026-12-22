@@ -14,9 +14,6 @@
   --font-mono: var(--font-plex), ui-monospace, monospace;
 
   --ease-editoryal: cubic-bezier(0.22, 1, 0.36, 1);
-
-  /* TROMPET evreni: oyunun pirinç rengi */
-  --color-pirinc: #e3aa52;
 }
 
 html {
@@ -52,6 +49,11 @@ body {
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
+/* Yalnızca ton; dosyaların kendisi işlenmez */
+@utility fotograf {
+  filter: saturate(0.5) brightness(0.9);
+}
+
 @utility etiket {
   font-family: var(--font-mono);
   font-size: 0.6875rem;
@@ -81,29 +83,53 @@ body {
   transform: rotateY(-170deg);
 }
 
-/* TROMPET çizimi: kenarları zemine karışır */
-.oyun-cizim {
-  mask-image: radial-gradient(closest-side, #000 75%, transparent 100%);
+/* TROMPET kartları */
+.kartlar {
+  padding-inline: calc(var(--kart) * 0.12);
+}
+.kart {
+  width: var(--kart);
+  height: auto;
+  border-radius: calc(var(--kart) * 0.05);
+  box-shadow: 0 14px 30px rgb(0 0 0 / 0.5);
+  transition:
+    rotate 0.9s var(--ease-editoryal),
+    translate 0.9s var(--ease-editoryal);
+}
+.kart-sol {
+  margin-right: calc(var(--kart) * -0.22);
+  rotate: -9deg;
+  translate: 0 6%;
+}
+.kart-sag {
+  margin-left: calc(var(--kart) * -0.22);
+  rotate: 9deg;
+  translate: 0 6%;
+}
+:is(.kapi:hover, .kapi:focus-visible) .kart-sol {
+  rotate: -14deg;
+  translate: -7% 9%;
+}
+:is(.kapi:hover, .kapi:focus-visible) .kart-sag {
+  rotate: 14deg;
+  translate: 7% 9%;
+}
+.kapi-ok {
+  transition: translate 0.6s var(--ease-editoryal);
+}
+:is(.kapi:hover, .kapi:focus-visible) .kapi-ok {
+  translate: 0.5rem 0;
 }
 
-/* TROMPET kapısı: durağanken renksiz, üzerine gelince oyunun kendi rengi açılır */
-.kapi-cizim {
-  transition:
-    filter 0.9s var(--ease-editoryal),
-    scale 1.4s var(--ease-editoryal);
+/* Sayfa açılırken deste yelpazeye dönüşür */
+.kartlar-acilis .kart {
+  animation: dagit 1.3s 0.2s var(--ease-editoryal) backwards;
 }
-.kapi-ad {
-  transition: color 0.9s var(--ease-editoryal);
-}
-@media (hover: hover) {
-  .kapi:not(:hover, :focus-visible) .kapi-cizim {
-    filter: grayscale(100%) brightness(0.75);
-  }
-  .kapi:not(:hover, :focus-visible) .kapi-ad {
-    color: var(--color-kemik);
-  }
-  .kapi:is(:hover, :focus-visible) .kapi-cizim {
-    scale: 1.04;
+@keyframes dagit {
+  from {
+    opacity: 0;
+    rotate: 0deg;
+    translate: 0 14%;
   }
 }
 
