@@ -17,10 +17,10 @@
   --ease-editoryal: cubic-bezier(0.22, 1, 0.36, 1);
 
   /* TROMPET evreni */
-  --color-krem: #fff3dc;
-  --color-kayisi: #ffc987;
-  --color-havuc: #c9501c;
-  --color-kakao: #4a2a1a;
+  --color-gece: #12141a;
+  --color-pirinc: #e3aa52;
+  --color-krem: #f6e7ca;
+  --color-ahsap: #4b2d1c;
 }
 
 html {
@@ -29,8 +29,7 @@ html {
 }
 
 html:has(.trompet) {
-  background: var(--color-krem);
-  color-scheme: light;
+  background: var(--color-gece);
 }
 
 body {
@@ -69,10 +68,6 @@ body {
   color: var(--color-kul);
 }
 
-@utility fotograf {
-  filter: grayscale(100%) contrast(1.08);
-}
-
 /* Kitap */
 .kitap {
   perspective: 1600px;
@@ -94,19 +89,31 @@ body {
   transform: rotateY(-170deg);
 }
 
-/* TROMPET kapısı: sıcak renk köşeden yayılır */
-.kapi-sicak {
-  clip-path: circle(0% at 88% 50%);
-  transition: clip-path 0.9s var(--ease-editoryal);
-}
-.kapi:hover .kapi-sicak,
-.kapi:focus-visible .kapi-sicak {
-  clip-path: circle(140% at 88% 50%);
+/* TROMPET çizimi: kenarları zemine karışır */
+.oyun-cizim {
+  mask-image: radial-gradient(closest-side, #000 80%, transparent 100%);
 }
 
-@keyframes salin {
-  from { translate: 0 0; }
-  to { translate: 0 -10px; }
+/* TROMPET kapısı: durağanken renksiz, üzerine gelince oyunun kendi rengi açılır */
+.kapi-cizim {
+  mask-image: linear-gradient(to right, transparent, #000 45%);
+  transition:
+    filter 0.9s var(--ease-editoryal),
+    scale 1.4s var(--ease-editoryal);
+}
+.kapi-ad {
+  transition: color 0.9s var(--ease-editoryal);
+}
+@media (hover: hover) {
+  .kapi:not(:hover, :focus-visible) .kapi-cizim {
+    filter: grayscale(100%) brightness(0.7);
+  }
+  .kapi:not(:hover, :focus-visible) .kapi-ad {
+    color: var(--color-kemik);
+  }
+  .kapi:is(:hover, :focus-visible) .kapi-cizim {
+    scale: 1.04;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -30,7 +30,7 @@ export const site = {
     satirlar: ["[ONAYLI", "METİN", "BEKLENİYOR]"],
     metin: ONAY_BEKLIYOR,
     fotograf: {
-      src: "/images/kapak-mikrofon.webp",
+      src: "/images/kapak.webp",
       alt: "Mikrofonla konuşan, siyah boğazlı kazaklı bir kişi",
       width: 852,
       height: 972,
@@ -50,8 +50,8 @@ export const site = {
 
   /** Kalabalık bir liste değil; az sayıda, büyük yazılmış ilgi alanı. */
   ilgiler: {
-    baslik: ONAY_BEKLIYOR,
-    ogeler: Array.from({ length: 4 }, () => ({ ad: ONAY_BEKLIYOR, not: ONAY_BEKLIYOR })),
+    baslik: "Hobilerim",
+    ogeler: ["Keman", "Satranç", "Şiir", "Motosiklet"].map((ad) => ({ ad, not: ONAY_BEKLIYOR })),
   },
 
   arsiv: {
@@ -61,6 +61,7 @@ export const site = {
 
   trompet: {
     ad: "TROMPET",
+    cizim: { src: "/images/trompet-oyun.webp", width: 1400, height: 1400 },
     portal: ONAY_BEKLIYOR,
     giris: ONAY_BEKLIYOR,
     bolumler: [ONAY_BEKLIYOR, ONAY_BEKLIYOR, ONAY_BEKLIYOR],

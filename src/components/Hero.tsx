@@ -43,7 +43,7 @@ export function Hero() {
                 height={fotograf.height}
                 preload
                 sizes="(max-width: 768px) 100vw, 50vw"
-                className="fotograf h-auto w-full brightness-90"
+                className="h-auto w-full"
               />
             </motion.div>
           </motion.div>

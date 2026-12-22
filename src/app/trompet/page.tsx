@@ -1,64 +1,62 @@
 import type { Viewport } from "next";
+import Image from "next/image";
 import { EvrenLink } from "@/components/EvrenGecisi";
 import { Reveal } from "@/components/Reveal";
 import { site } from "@/content/site";
 
-export const viewport: Viewport = { themeColor: "#fff3dc" };
+export const viewport: Viewport = { themeColor: "#12141a" };
 
-const kartlar = [
-  { aci: -18, renk: "bg-havuc" },
-  { aci: -6, renk: "bg-kayisi" },
-  { aci: 6, renk: "bg-white" },
-  { aci: 18, renk: "bg-kakao" },
-];
+/** Masaya dağıtılmış kartların duruşu */
+const egim = ["md:-rotate-3", "md:translate-y-6 md:rotate-1", "md:rotate-4"];
 
 export default function Trompet() {
-  const { ad, giris, bolumler } = site.trompet;
+  const { ad, giris, bolumler, cizim } = site.trompet;
 
   return (
-    <div className="trompet min-h-svh bg-krem font-oyun text-kakao">
-      <header className="mx-auto flex max-w-[1200px] px-5 py-6 md:px-8">
+    <div className="trompet min-h-svh overflow-x-clip bg-gece font-oyun text-krem">
+      <header className="relative z-10 mx-auto flex max-w-[1320px] px-5 py-6 md:px-8">
         <EvrenLink
           href="/"
           evren="ana"
           aria-label="Ana sayfaya dön"
-          className="grid size-12 place-items-center rounded-full bg-kakao text-xl text-krem transition-transform duration-300 hover:-translate-x-1"
+          className="grid size-12 place-items-center rounded-full border border-pirinc/50 text-xl text-pirinc transition-colors duration-300 hover:bg-pirinc hover:text-gece"
         >
           ←
         </EvrenLink>
       </header>
 
-      <main className="mx-auto max-w-[1200px] px-5 pb-24 md:px-8">
-        <section className="flex flex-col items-center pt-6 text-center">
-          <div aria-hidden className="relative h-64 w-full md:h-80">
-            {kartlar.map((kart, i) => (
-              <div
-                key={i}
-                className="absolute bottom-0 left-1/2 -ml-16 origin-[50%_130%] md:-ml-20"
-                style={{ rotate: `${kart.aci}deg` }}
-              >
-                <div
-                  className={`h-44 w-32 rounded-2xl border-4 border-white shadow-[0_10px_24px_rgb(74_42_26/0.18)] md:h-56 md:w-40 ${kart.renk}`}
-                  style={{ animation: `salin 2.4s ease-in-out ${i * 0.3}s infinite alternate` }}
-                />
-              </div>
-            ))}
+      <main>
+        <section className="relative mx-auto max-w-[1320px] px-5 pb-20 md:flex md:min-h-[calc(100svh-6rem)] md:items-end md:px-8 md:pb-24">
+          <Image
+            src={cizim.src}
+            alt=""
+            width={cizim.width}
+            height={cizim.height}
+            preload
+            sizes="(max-width: 768px) 110vw, 800px"
+            className="oyun-cizim -mx-[5%] -mt-16 w-[110%] max-w-none md:absolute md:-top-24 md:right-0 md:mx-0 md:mt-0 md:w-[min(62vw,calc(100svh+2rem))]"
+          />
+          <div className="relative -mt-10 md:mt-0">
+            <h1 className="text-[clamp(3.75rem,13vw,11rem)] font-extrabold leading-[0.85] text-pirinc">
+              {ad}
+            </h1>
+            <p className="mt-6 max-w-md text-lg">{giris}</p>
           </div>
-          <h1 className="mt-14 text-[clamp(3.5rem,13vw,10rem)] font-extrabold leading-[0.85] text-havuc">
-            {ad}
-          </h1>
-          <p className="mt-6 max-w-lg text-lg">{giris}</p>
         </section>
 
-        <div className="mt-24 grid gap-5 md:grid-cols-3">
-          {bolumler.map((metin, i) => (
-            <Reveal key={i} delay={i * 0.08}>
-              <div className="flex aspect-[4/5] items-end rounded-[2rem] bg-white p-7 transition-transform duration-500 ease-editoryal hover:-translate-y-2 hover:-rotate-1">
-                <p className="text-xl font-semibold leading-tight">{metin}</p>
-              </div>
-            </Reveal>
-          ))}
-        </div>
+        <section className="border-t border-pirinc/25 bg-ahsap">
+          <div className="mx-auto grid max-w-[1040px] gap-6 px-5 py-20 md:grid-cols-3 md:gap-10 md:px-8 md:py-32">
+            {bolumler.map((metin, i) => (
+              <Reveal key={i} delay={i * 0.1}>
+                <div className={egim[i % egim.length]}>
+                  <div className="flex aspect-[5/7] items-end rounded-2xl bg-krem p-6 text-ahsap shadow-[0_14px_30px_rgb(0_0_0/0.35)] transition-transform duration-500 ease-editoryal hover:-translate-y-3">
+                    <p className="text-xl font-semibold leading-tight">{metin}</p>
+                  </div>
+                </div>
+              </Reveal>
+            ))}
+          </div>
+        </section>
       </main>
     </div>
   );
